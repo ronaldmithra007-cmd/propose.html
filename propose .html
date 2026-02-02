@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Kumudha ❤️</title>
+
+
+<style>
+.title {
+    font-size: 1.6rem;
+    margin-top: 10px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 5px #fff;
+    }
+    to {
+        text-shadow: 0 0 20px #ff2f92;
+    }
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(180deg, #ff758c, #ff7eb3);
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+    color: white;
+}
+
+/* Card */
+.card {
+    max-width: 420px;
+    margin: auto;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Name Animation */
+.name span {
+    font-size: 2.8rem;
+    font-weight: bold;
+    opacity: 0;
+    animation: reveal 0.5s forwards;
+}
+
+@keyframes reveal {
+    to { opacity: 1; transform: scale(1.2); }
+}
+
+/* Slideshow */
+.slideshow {
+    width: 100%;
+    height: 280px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.slideshow img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.slideshow img.active {
+    display: block;
+    animation: fade 1.5s;
+}
+
+@keyframes fade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* Heart */
+.heart {
+    font-size: 80px;
+    animation: beat 1.2s infinite;
+}
+
+@keyframes beat {
+    0%,100% {transform: scale(1);}
+    50% {transform: scale(1.3);}
+}
+
+/* Button */
+button {
+    background: white;
+    color: #ff4b7d;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border-radius: 30px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+/* Fireworks */
+.firework {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: gold;
+    border-radius: 50%;
+    animation: explode 1s forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+    }
+}
+
+/* Floating hearts */
+.float {
+    position: fixed;
+    bottom: -10px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<div class="card">
+
+<h1 class="title">Happy Propose Day My Love 😚💗</h1>
+    <div class="name" id="name"></div>
+
+    <div class="heart">❤️</div>
+
+    <p>
+        Every moment with you feels like magic.<br>
+        You are my smile, my peace, my forever....
+        I loveee youuuuu soo muchhh babyy 🌍🫂💋
+    </p>
+
+    <div class="slideshow">
+        <img src="img1.jpg" class="active">
+        <img src="img2.jpg">
+        <img src="img3.jpg">
+        <img src="img4.jpg">
+        <img src="img5.jpg">
+        <img src="img6.jpg">
+    </div>
+
+    <h2>Will you be mine forever? 💍</h2>
+
+    <button onclick="yesClicked()">YES 💖</button>
+</button>
+
+</div>
+
+<script>
+/* Name animation */
+const name = "KUMUDHA";
+const container = document.getElementById("name");
+
+name.split("").forEach((letter, i) => {
+    const span = document.createElement("span");
+    span.textContent = letter;
+    span.style.animationDelay = `${i * 0.3}s`;
+    container.appendChild(span);
+});
+
+/* Slideshow */
+let slides = document.querySelectorAll(".slideshow img");
+let index = 0;
+
+setInterval(() => {
+    slides[index].classList.remove("active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+}, 3000);
+
+/* Music autoplay on first touch */
+document.body.addEventListener("click", () => {
+    document.getElementById("music").play();
+}, { once: true });
+
+/* YES Button */
+function yesClicked() {
+    for (let i = 0; i < 40; i++) {
+        let fw = document.createElement("div");
+        fw.className = "firework";
+        fw.style.left = "50%";
+        fw.style.top = "50%";
+        fw.style.setProperty("--x", (Math.random()*400 - 200)+"px");
+        fw.style.setProperty("--y", (Math.random()*400 - 200)+"px");
+        document.body.appendChild(fw);
+        setTimeout(() => fw.remove(), 1000);
+    }
+}
+
+/* Floating hearts */
+setInterval(() => {
+    let h = document.createElement("div");
+    h.className = "float";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random()*100+"vw";
+    h.style.fontSize = (20 + Math.random()*20)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+}, 500);
+</script>
+
+</body>
+</html>
